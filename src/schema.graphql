@@ -1,0 +1,56 @@
+type Listing {
+  id: ID!
+  title: String! 
+  description: String!
+  numOfBeds: Int!
+  costPerNight: Float!
+  closedForBookings: Boolean! 
+  amenities: [Amenity!]!
+
+} 
+type Amenity {
+  id: ID!
+  "The amenity category the amenity belongs to"
+  category: String!
+  "The amenity's name"
+  name: String!
+}
+
+type Query {
+  "A curated array of listings to feature on the homepage"
+  featuredListings: [Listing!]! 
+  "Returns the details about this listing"
+  listing(id: ID!): Listing 
+}
+
+type Mutation {
+  "Create a new listing boa pratica sempre iniciar com o vverbo (add,delete,update) e a acao executada em si mesma"
+  createListing(input: CreateListingInput!): CreateListingResponse!
+} 
+
+"TODOS OS TIPOS DEVEM SERM EM PascalCase"
+type CreateListingResponse {
+  "Similar to HTTP status code, represents the status of the mutation"
+  code: Int!
+  "Indicates whether the mutation was successful"
+  success: Boolean!
+  "Human-readable message for the UI"
+  message: String!
+  "The newly created listing"
+  listing: Listing
+} 
+input CreateListingInput {
+  "The listing's title"
+  title: String!
+  "The listing's description"
+  description: String!
+  "The number of beds available"
+  numOfBeds: Int!
+  "The cost per night"
+  costPerNight: Float!
+  "Indicates whether listing is closed for bookings (on hiatus)"
+  closedForBookings: Boolean
+  "The Listing's amenities"
+  amenities: [ID!]!
+}
+

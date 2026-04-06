@@ -1,0 +1,23 @@
+import { RESTDataSource } from "@apollo/datasource-rest"; 
+import { Listing, Amenity, CreateListingInput } from "../types";
+// isso aqui, poderia ser qualquer classse, de acesso a banco de dados, 
+// talvezz um repository
+export class ListingAPI extends RESTDataSource {
+  baseURL = "https://rt-airlock-services-listing.herokuapp.com/"; 
+
+
+  getFeaturedListings(): Promise<Listing[]> {
+    return this.get<Listing[]>("featured-listings");
+  } 
+  getListing(listingId: string): Promise<Listing> {
+    return this.get<Listing>(`listings/${listingId}`);
+  } 
+  getAmenities(listingId: string): Promise<Amenity[]> {
+    return this.get<Amenity[]>(`listings/${listingId}/amenities`);
+  } 
+  createListing(listing: CreateListingInput): Promise<Listing> {
+    return this.post<Listing>("listings", {
+      body: { listing },
+    });
+  }
+}
